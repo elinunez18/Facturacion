@@ -1,0 +1,803 @@
+/* ================================================
+   SISTEMA DE FACTURACIÓN PROFESIONAL - PARAGUAY
+   Estilos CSS3 - Diseño Responsivo
+   ================================================ */
+
+/* ================================================
+   ESTILOS GLOBALES
+   ================================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #2d3436;
+    line-height: 1.6;
+    padding: 20px 0;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ================================================
+   PANEL DE CONTROL
+   ================================================ */
+.control-panel {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background-attachment: fixed;
+    color: white;
+    padding: 40px;
+    border-radius: 12px;
+    margin-bottom: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    animation: slideDown 0.6s ease-out;
+}
+
+.control-panel h1 {
+    font-size: 2.8rem;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.control-panel .subtitle {
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+    opacity: 0.95;
+    font-style: italic;
+}
+
+.button-group {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* ================================================
+   BOTONES GENERALES
+   ================================================ */
+.btn {
+    padding: 12px 28px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.btn:active {
+    transform: translateY(-1px);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #5568d3 0%, #6a3a8a 100%);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: linear-gradient(135deg, #38a169 0%, #2f8659 100%);
+}
+
+.btn-agregar-fila {
+    background: #4299e1;
+    color: white;
+    width: 100%;
+    margin-top: 15px;
+    padding: 10px;
+    font-size: 0.95rem;
+}
+
+.btn-agregar-fila:hover {
+    background: #3182ce;
+}
+
+.btn-imprimir {
+    background: #48bb78;
+    color: white;
+    flex: 1;
+}
+
+.btn-imprimir:hover {
+    background: #38a169;
+}
+
+.btn-limpiar {
+    background: #ed8936;
+    color: white;
+    flex: 1;
+}
+
+.btn-limpiar:hover {
+    background: #dd6b20;
+}
+
+.btn-eliminar {
+    background: #f56565;
+    color: white;
+    flex: 1;
+}
+
+.btn-eliminar:hover {
+    background: #e53e3e;
+}
+
+.btn-eliminar-fila {
+    background: #fc8181;
+    color: white;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    width: 100%;
+}
+
+.btn-eliminar-fila:hover {
+    background: #f56565;
+}
+
+/* ================================================
+   CONTENEDOR DE FACTURAS
+   ================================================ */
+.facturas-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+}
+
+/* ================================================
+   ESTILOS DE FACTURA
+   ================================================ */
+.factura {
+    background: white;
+    padding: 50px;
+    border-radius: 10px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    border-left: 5px solid #667eea;
+    animation: slideIn 0.5s ease-out;
+    page-break-inside: avoid;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ENCABEZADO DE FACTURA */
+.factura-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 50px;
+    padding-bottom: 30px;
+    border-bottom: 3px solid #667eea;
+    align-items: start;
+}
+
+.empresa-logo {
+    display: inline-block;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    width: 80px;
+    height: 80px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.empresa-info h2 {
+    color: #667eea;
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.empresa-info p {
+    font-size: 0.9rem;
+    color: #555;
+    margin-bottom: 6px;
+    line-height: 1.5;
+}
+
+.factura-titulo {
+    text-align: right;
+}
+
+.factura-titulo h1 {
+    color: #667eea;
+    font-size: 3rem;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.factura-numero {
+    background: #f7fafc;
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 4px solid #667eea;
+}
+
+.factura-numero p {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    color: #2d3436;
+}
+
+.factura-numero p strong {
+    color: #667eea;
+}
+
+/* SECCIÓN DE CLIENTE */
+.seccion-cliente {
+    margin-bottom: 40px;
+}
+
+.seccion-cliente h3 {
+    color: #667eea;
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e0e7ff;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.datos-cliente-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #2d3436;
+    font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group textarea {
+    padding: 12px;
+    border: 2px solid #e0e7ff;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: all 0.3s ease;
+    background: #f8fafc;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #667eea;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+}
+
+.form-group input.error,
+.form-group textarea.error {
+    border-color: #f56565;
+    background: #fff5f5;
+}
+
+.form-group input.error:focus,
+.form-group textarea.error:focus {
+    box-shadow: 0 0 0 4px rgba(245, 101, 101, 0.1);
+}
+
+/* SECCIÓN DE PRODUCTOS */
+.seccion-productos {
+    margin-bottom: 40px;
+}
+
+.seccion-productos h3 {
+    color: #667eea;
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e0e7ff;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.tabla-contenedor {
+    overflow-x: auto;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    border: 1px solid #e0e7ff;
+}
+
+.tabla-productos {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabla-productos thead {
+    background: linear-gradient(135deg, #f0f4ff 0%, #f5f3ff 100%);
+}
+
+.tabla-productos thead th {
+    padding: 16px 12px;
+    text-align: left;
+    font-weight: 700;
+    color: #667eea;
+    border-bottom: 2px solid #667eea;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.tabla-productos tbody tr {
+    border-bottom: 1px solid #e0e7ff;
+    transition: background-color 0.2s ease;
+}
+
+.tabla-productos tbody tr:hover {
+    background-color: #f9fafb;
+}
+
+.tabla-productos td {
+    padding: 14px 12px;
+}
+
+.tabla-productos input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    background: white;
+    transition: border-color 0.2s ease;
+}
+
+.tabla-productos input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.tabla-productos input.error {
+    border-color: #f56565;
+    background: #fff5f5;
+}
+
+.tabla-productos .celda-subtotal {
+    font-weight: 600;
+    color: #667eea;
+    text-align: right;
+    padding-right: 20px;
+}
+
+.col-descripcion { width: 40%; }
+.col-cantidad { width: 12%; text-align: center; }
+.col-precio { width: 15%; text-align: right; }
+.col-subtotal { width: 15%; text-align: right; }
+.col-accion { width: 8%; text-align: center; }
+
+/* SECCIÓN DE TOTALES */
+.seccion-totales {
+    background: #f8fafc;
+    padding: 30px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    border-left: 4px solid #667eea;
+}
+
+.totales-detalles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.total-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #e0e7ff;
+}
+
+.total-item .etiqueta {
+    font-weight: 600;
+    color: #2d3436;
+    font-size: 0.95rem;
+}
+
+.total-item .valor {
+    font-weight: 700;
+    color: #667eea;
+    font-size: 1.1rem;
+    text-align: right;
+}
+
+.total-item.total-final {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 16px;
+    border-radius: 6px;
+    border: none;
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.total-item.total-final .etiqueta,
+.total-item.total-final .valor {
+    color: white;
+    font-size: 1.2rem;
+}
+
+/* SECCIÓN DE OBSERVACIONES */
+.seccion-observaciones {
+    margin-bottom: 30px;
+    padding: 20px;
+    background: #f8fafc;
+    border-radius: 8px;
+}
+
+.seccion-observaciones label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #2d3436;
+}
+
+.textarea-observaciones {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e0e7ff;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    resize: vertical;
+    background: white;
+    transition: all 0.3s ease;
+}
+
+.textarea-observaciones:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+}
+
+/* ACCIONES DE FACTURA */
+.acciones-factura {
+    display: flex;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 2px solid #e0e7ff;
+}
+
+/* ================================================
+   ESTILOS DE IMPRESIÓN (@media print)
+   ================================================ */
+@media print {
+    body {
+        background: white;
+        padding: 0;
+    }
+
+    .control-panel,
+    .acciones-factura,
+    .btn-agregar-fila,
+    .btn-eliminar-fila {
+        display: none !important;
+    }
+
+    .container {
+        padding: 0;
+    }
+
+    .factura {
+        padding: 40px;
+        box-shadow: none;
+        border: 1px solid #333;
+        page-break-after: always;
+    }
+
+    .factura:last-child {
+        page-break-after: avoid;
+    }
+
+    .form-group input,
+    .textarea-observaciones {
+        border: none;
+        background: white;
+        border-bottom: 1px solid #333;
+        box-shadow: none;
+        padding: 4px 0;
+    }
+
+    .form-group input::placeholder,
+    .textarea-observaciones::placeholder {
+        color: #ccc;
+    }
+
+    .tabla-productos input {
+        border: none;
+        background: transparent;
+        box-shadow: none;
+        padding: 0;
+        text-align: inherit;
+    }
+
+    .tabla-productos input::placeholder {
+        color: #ccc;
+    }
+
+    .seccion-observaciones {
+        background: transparent;
+        padding: 20px 0;
+    }
+
+    .textarea-observaciones {
+        border: none;
+        border-bottom: 1px solid #333;
+        padding: 4px 0;
+    }
+}
+
+/* ================================================
+   RESPONSIVE DESIGN
+   ================================================ */
+@media (max-width: 1024px) {
+    .factura {
+        padding: 30px;
+    }
+
+    .factura-header {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .factura-titulo {
+        text-align: left;
+    }
+
+    .factura-titulo h1 {
+        font-size: 2.4rem;
+    }
+
+    .datos-cliente-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .col-descripcion { width: auto; }
+    .col-cantidad { width: 15%; }
+    .col-precio { width: 18%; }
+    .col-subtotal { width: 18%; }
+    .col-accion { width: 12%; }
+
+    .tabla-productos thead th,
+    .tabla-productos td {
+        padding: 10px 8px;
+        font-size: 0.9rem;
+    }
+
+    .tabla-productos input {
+        padding: 8px;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .acciones-factura {
+        flex-direction: column;
+    }
+
+    .acciones-factura .btn {
+        flex: none;
+    }
+}
+
+@media (max-width: 768px) {
+    html {
+        font-size: 14px;
+    }
+
+    .control-panel {
+        padding: 20px;
+    }
+
+    .control-panel h1 {
+        font-size: 1.8rem;
+    }
+
+    .factura {
+        padding: 20px;
+        border-left-width: 3px;
+    }
+
+    .factura-header {
+        margin-bottom: 30px;
+        padding-bottom: 20px;
+    }
+
+    .empresa-logo {
+        width: 60px;
+        height: 60px;
+        font-size: 1.1rem;
+    }
+
+    .empresa-info h2 {
+        font-size: 1.4rem;
+    }
+
+    .factura-titulo h1 {
+        font-size: 2rem;
+    }
+
+    .tabla-contenedor {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .tabla-productos {
+        min-width: 500px;
+    }
+
+    .tabla-productos thead th {
+        padding: 10px 6px;
+        font-size: 0.8rem;
+    }
+
+    .tabla-productos td {
+        padding: 8px 6px;
+        font-size: 0.85rem;
+    }
+
+    .tabla-productos input {
+        padding: 6px;
+        font-size: 0.85rem;
+    }
+
+    .totales-detalles {
+        grid-template-columns: 1fr;
+    }
+
+    .seccion-cliente h3,
+    .seccion-productos h3 {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    html {
+        font-size: 13px;
+    }
+
+    .control-panel {
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+
+    .control-panel h1 {
+        font-size: 1.5rem;
+    }
+
+    .factura {
+        padding: 15px;
+    }
+
+    .factura-header {
+        gap: 15px;
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+    }
+
+    .empresa-info p {
+        font-size: 0.85rem;
+    }
+
+    .factura-titulo h1 {
+        font-size: 1.6rem;
+    }
+
+    .seccion-cliente h3,
+    .seccion-productos h3 {
+        font-size: 0.9rem;
+    }
+
+    .tabla-productos {
+        min-width: 400px;
+        font-size: 0.75rem;
+    }
+
+    .tabla-productos thead th {
+        padding: 8px 4px;
+    }
+
+    .tabla-productos td {
+        padding: 6px 4px;
+    }
+
+    .acciones-factura {
+        gap: 8px;
+    }
+}
+
+/* ================================================
+   UTILIDADES
+   ================================================ */
+.hidden {
+    display: none !important;
+}
+
+.mensaje-error {
+    color: #f56565;
+    font-size: 0.85rem;
+    margin-top: 5px;
+    display: block;
+}
+
+.sin-productos {
+    text-align: center;
+    padding: 40px 20px;
+    color: #999;
+    font-style: italic;
+}

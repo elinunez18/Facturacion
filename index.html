@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Facturación Profesional - Paraguay</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- CONTENEDOR PRINCIPAL -->
+    <div class="container">
+        <!-- PANEL DE CONTROL -->
+        <div class="control-panel">
+            <h1>Sistema de Facturación Profesional</h1>
+            <p class="subtitle">Paraguay - Accionados por Tecnología</p>
+            <div class="button-group">
+                <button id="btnNuevaFactura" class="btn btn-primary">➕ Nueva Factura</button>
+                <button id="btnCargarEjemplos" class="btn btn-secondary">📋 Cargar 5 Ejemplos</button>
+            </div>
+        </div>
+
+        <!-- CONTENEDOR DE FACTURAS -->
+        <div id="facturasContainer" class="facturas-container">
+            <!-- Las facturas se insertan aquí dinámicamente -->
+        </div>
+    </div>
+
+    <!-- PLANTILLA OCULTA DE FACTURA -->
+    <template id="plantillaFactura">
+        <div class="factura" id="factura-{id}">
+            <!-- ENCABEZADO PROFESIONAL -->
+            <div class="factura-header">
+                <div class="empresa-info">
+                    <div class="empresa-logo">ICTEC</div>
+                    <h2>TuEmpresa Paraguay S.A.</h2>
+                    <p><strong>RUC:</strong> 80-123456-7</p>
+                    <p><strong>Teléfono:</strong> (595) 21 123-4567</p>
+                    <p><strong>Email:</strong> facturacion@tuempresa.py</p>
+                    <p><strong>Dirección:</strong> Av. España 123, Asunción, Paraguay</p>
+                </div>
+                <div class="factura-titulo">
+                    <h1>FACTURA</h1>
+                    <div class="factura-numero">
+                        <p><strong>N° Factura:</strong> <span class="numero-factura">{numeroFactura}</span></p>
+                        <p><strong>Fecha Emisión:</strong> <span class="fecha-actual">{fecha}</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN DE CLIENTE -->
+            <div class="seccion-cliente">
+                <h3>DATOS DEL CLIENTE / EMPRESA</h3>
+                <div class="datos-cliente-grid">
+                    <div class="form-group">
+                        <label for="nombre-{id}">Nombre o Razón Social *</label>
+                        <input 
+                            type="text" 
+                            id="nombre-{id}" 
+                            class="input-cliente-nombre" 
+                            placeholder="Nombre del cliente"
+                            required
+                        >
+                    </div>
+                    <div class="form-group">
+                        <label for="ruc-{id}">RUC / Cédula de Identidad *</label>
+                        <input 
+                            type="text" 
+                            id="ruc-{id}" 
+                            class="input-cliente-ruc" 
+                            placeholder="Ej: 80-123456-7"
+                            required
+                        >
+                    </div>
+                    <div class="form-group">
+                        <label for="direccion-{id}">Dirección (Opcional)</label>
+                        <input 
+                            type="text" 
+                            id="direccion-{id}" 
+                            class="input-cliente-direccion" 
+                            placeholder="Dirección del cliente"
+                        >
+                    </div>
+                    <div class="form-group">
+                        <label for="ciudad-{id}">Ciudad (Opcional)</label>
+                        <input 
+                            type="text" 
+                            id="ciudad-{id}" 
+                            class="input-cliente-ciudad" 
+                            placeholder="Ciudad"
+                        >
+                    </div>
+                </div>
+            </div>
+
+            <!-- TABLA DE PRODUCTOS/SERVICIOS -->
+            <div class="seccion-productos">
+                <h3>PRODUCTOS / SERVICIOS</h3>
+                <div class="tabla-contenedor">
+                    <table class="tabla-productos">
+                        <thead>
+                            <tr>
+                                <th class="col-descripcion">Descripción</th>
+                                <th class="col-cantidad">Cantidad</th>
+                                <th class="col-precio">Precio Unit. (₲)</th>
+                                <th class="col-subtotal">Subtotal (₲)</th>
+                                <th class="col-accion">Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody class="tbody-productos" data-id="{id}">
+                            <!-- Las filas se insertan aquí -->
+                        </tbody>
+                    </table>
+                </div>
+                <button class="btn btn-agregar-fila" data-id="{id}">+ Agregar Producto</button>
+            </div>
+
+            <!-- SECCIÓN DE TOTALES -->
+            <div class="seccion-totales">
+                <div class="totales-detalles">
+                    <div class="total-item">
+                        <span class="etiqueta">Subtotal (₲):</span>
+                        <span class="valor subtotal-cantidad">₲ 0.00</span>
+                    </div>
+                    <div class="total-item">
+                        <span class="etiqueta">IVA (10%):</span>
+                        <span class="valor iva-cantidad">₲ 0.00</span>
+                    </div>
+                    <div class="total-item total-final">
+                        <span class="etiqueta">TOTAL A PAGAR (₲):</span>
+                        <span class="valor total-cantidad">₲ 0.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN DE OBSERVACIONES -->
+            <div class="seccion-observaciones">
+                <label for="observaciones-{id}">Observaciones / Notas:</label>
+                <textarea 
+                    id="observaciones-{id}" 
+                    class="textarea-observaciones" 
+                    placeholder="Agregue notas especiales aquí (opcional)"
+                    rows="3"
+                ></textarea>
+            </div>
+
+            <!-- BOTONES DE ACCIÓN -->
+            <div class="acciones-factura">
+                <button class="btn btn-imprimir" data-id="{id}">🖨️ Imprimir / PDF</button>
+                <button class="btn btn-limpiar" data-id="{id}">🔄 Limpiar</button>
+                <button class="btn btn-eliminar" data-id="{id}">🗑️ Eliminar Factura</button>
+            </div>
+        </div>
+    </template>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
